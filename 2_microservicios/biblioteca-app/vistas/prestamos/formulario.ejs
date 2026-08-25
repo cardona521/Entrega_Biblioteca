@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrar préstamo | <%= appNombre %></title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="wrap">
+    <%- include('../partials/cabecera', { titulo: 'Registrar préstamo', activo: 'prestamos' }) %>
+    <%- include('../partials/mensajes') %>
+
+    <% if (errores.length) { %>
+      <% errores.forEach(function (e) { %>
+        <div class="flash flash-error"><%= e %></div>
+      <% }) %>
+    <% } %>
+
+    <div class="card">
+      <% if (!libros.length) { %>
+        <div class="empty">No hay libros con ejemplares disponibles.</div>
+        <div class="form-actions">
+          <a class="btn btn-secondary" href="/prestamos">Volver</a>
+        </div>
+      <% } else { %>
+        <form method="post" action="/prestamos/nuevo">
+          <div class="field">
+            <label class="required" for="libro_id">Libro</label>
+            <select id="libro_id" name="libro_id" required>
+              <option value="">— Seleccione un libro —</option>
+              <% libros.forEach(function (l) { %>
+                <option value="<%= l.id %>">
+                  <%= l.titulo %> — <%= l.autor %> (<%= l.disponibles %> disponibles)
+                </option>
+              <% }) %>
+            </select>
+          </div>
+          <p class="hint">
+            El préstamo se registra a nombre de la sesión actual:
+            <strong><%= sesion.credencialNombre %></strong>.
+            Al guardar ocurren <strong>dos escrituras en una sola transacción</strong>:
+            se inserta el préstamo y se descuenta un ejemplar del catálogo.
+          </p>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Registrar préstamo</button>
+            <a class="btn btn-secondary" href="/prestamos">Cancelar</a>
+          </div>
+        </form>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>

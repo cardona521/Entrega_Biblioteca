@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo | <%= appNombre %></title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="wrap">
+    <%- include('../partials/cabecera', { titulo: 'Catálogo de libros', activo: 'libros' }) %>
+    <%- include('../partials/mensajes') %>
+
+    <div class="actions" style="margin-bottom:1rem">
+      <a class="btn btn-primary" href="/libros/nuevo">Agregar libro</a>
+    </div>
+
+    <div class="table-wrap">
+      <% if (!libros.length) { %>
+        <div class="empty">El catálogo está vacío.</div>
+      <% } else { %>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Título</th>
+              <th>Autor</th>
+              <th>Año</th>
+              <th>Disponibles</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% libros.forEach(function (l) { %>
+              <tr>
+                <td><%= l.id %></td>
+                <td><%= l.titulo %></td>
+                <td><%= l.autor %></td>
+                <td><%= l.anio %></td>
+                <td>
+                  <%= l.disponibles %> de <%= l.ejemplares %>
+                  <% if (l.disponibles === 0) { %><span class="badge">AGOTADO</span><% } %>
+                </td>
+                <td class="row-actions">
+                  <a class="btn btn-link" href="/libros/<%= l.id %>/editar">Editar</a>
+                  <form method="post" action="/libros/<%= l.id %>/eliminar">
+                    <button class="btn btn-danger" type="submit">Eliminar</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>

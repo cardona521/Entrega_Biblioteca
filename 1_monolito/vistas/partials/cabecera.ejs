@@ -1,0 +1,16 @@
+<div class="topbar">
+  <div>
+    <h1><%= titulo %></h1>
+    <div class="user-chip">
+      Sesión: <strong><%= sesion.credencialNombre %></strong>
+      <span class="badge">MONOLITO</span>
+    </div>
+  </div>
+  <div class="actions">
+    <a class="btn <%= activo === 'libros' ? 'btn-primary' : 'btn-secondary' %>" href="/libros">Catálogo</a>
+    <a class="btn <%= activo === 'prestamos' ? 'btn-primary' : 'btn-secondary' %>" href="/prestamos">Préstamos</a>
+    <form method="post" action="/logout">
+      <button class="btn btn-secondary" type="submit">Cerrar sesión</button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Préstamos | <%= appNombre %></title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="wrap">
+    <%- include('../partials/cabecera', { titulo: 'Préstamos', activo: 'prestamos' }) %>
+    <%- include('../partials/mensajes') %>
+
+    <div class="actions" style="margin-bottom:1rem">
+      <a class="btn btn-primary" href="/prestamos/nuevo">Registrar préstamo</a>
+    </div>
+
+    <p class="hint">
+      Esta tabla se arma con un <strong>JOIN</strong> entre tres tablas de la misma base de datos.
+      Téngalo presente: es lo primero que se rompe al separar el catálogo en otro servicio.
+    </p>
+
+    <div class="table-wrap">
+      <% if (!prestamos.length) { %>
+        <div class="empty">Todavía no hay préstamos registrados.</div>
+      <% } else { %>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Libro</th>
+              <th>Autor</th>
+              <th>Solicitante</th>
+              <th>Prestado el</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% prestamos.forEach(function (p) { %>
+              <tr>
+                <td><%= p.id %></td>
+                <td><%= p.libro_titulo %></td>
+                <td><%= p.libro_autor %></td>
+                <td><%= p.solicitante %></td>
+                <td><%= new Date(p.fecha_prestamo).toLocaleString('es-CO') %></td>
+                <td>
+                  <% if (p.estado === 'prestado') { %>
+                    <span class="badge">PRESTADO</span>
+                  <% } else { %>
+                    Devuelto el <%= new Date(p.fecha_devuelto).toLocaleDateString('es-CO') %>
+                  <% } %>
+                </td>
+                <td class="row-actions">
+                  <% if (p.estado === 'prestado') { %>
+                    <form method="post" action="/prestamos/<%= p.id %>/devolver">
+                      <button class="btn btn-secondary" type="submit">Registrar devolución</button>
+                    </form>
+                  <% } else { %>
+                    &mdash;
+                  <% } %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>

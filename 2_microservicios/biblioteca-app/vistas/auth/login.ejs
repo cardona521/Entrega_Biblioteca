@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión | <%= appNombre %></title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="card auth-card">
+      <h1 class="brand-title"><%= appNombre %></h1>
+      <p class="subtitle">Sistema de préstamos · versión monolítica</p>
+      <%- include('../partials/mensajes') %>
+
+      <% if (errores.length) { %>
+        <% errores.forEach(function (e) { %>
+          <div class="flash flash-error"><%= e %></div>
+        <% }) %>
+      <% } %>
+
+      <form method="post" action="/login" autocomplete="off">
+        <div class="field">
+          <label class="required" for="usuario">Usuario</label>
+          <input type="text" id="usuario" name="usuario" value="<%= valores.usuario || '' %>" required autofocus>
+        </div>
+        <div class="field">
+          <label class="required" for="password">Contraseña</label>
+          <input type="password" id="password" name="password" required>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Iniciar sesión</button>
+        </div>
+      </form>
+      <p class="hint">Usuario de prueba: <strong>admin</strong> · contraseña: <strong>Admin123*</strong></p>
+    </div>
+  </div>
+</body>
+</html>

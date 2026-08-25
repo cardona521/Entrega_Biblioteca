@@ -1,0 +1,15 @@
+services:
+  biblioteca:
+    build: .
+    container_name: biblioteca-monolito
+    ports:
+      - "8081:8080"
+    environment:
+      PORT: 8080
+      DATA_DIR: /datos
+      SESSION_SECRET: cambie-esto-por-un-secreto-largo
+    volumes:
+      - datos_biblioteca:/datos
+
+volumes:
+  datos_biblioteca:

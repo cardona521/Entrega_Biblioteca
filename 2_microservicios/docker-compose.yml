@@ -1,0 +1,28 @@
+services:
+  catalogo-svc:
+    build: ./catalogo-svc
+    container_name: catalogo-svc
+    environment:
+      PORT: 8082
+      DATA_DIR: /datos
+    volumes:
+      - datos_catalogo:/datos
+
+  biblioteca-app:
+    build: ./biblioteca-app
+    container_name: biblioteca-app
+    ports:
+      - "8083:8083"
+    environment:
+      PORT: 8083
+      DATA_DIR: /datos
+      SESSION_SECRET: cambie-esto-por-un-secreto-largo
+      CATALOGO_URL: http://catalogo-svc:8082
+    volumes:
+      - datos_biblioteca:/datos
+    depends_on:
+      - catalogo-svc
+
+volumes:
+  datos_catalogo:
+  datos_biblioteca:

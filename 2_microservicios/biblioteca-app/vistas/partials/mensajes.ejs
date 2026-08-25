@@ -1,0 +1,20 @@
+<% if (mensajes.success && mensajes.success.length) { %>
+  <% mensajes.success.forEach(function(m) { %>
+    <div class="flash flash-success"><%= m %></div>
+  <% }) %>
+<% } %>
+<% if (mensajes.error && mensajes.error.length) { %>
+  <% mensajes.error.forEach(function(m) { %>
+    <div class="flash flash-error"><%= m %></div>
+  <% }) %>
+<% } %>
+<% if (mensajes.warning && mensajes.warning.length) { %>
+  <% mensajes.warning.forEach(function(m) { %>
+    <div class="flash flash-warning"><%= m %></div>
+  <% }) %>
+<% } %>
+<% if (mensajes.info && mensajes.info.length) { %>
+  <% mensajes.info.forEach(function(m) { %>
+    <div class="flash flash-info"><%= m %></div>
+  <% }) %>
+<% } %>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= modo === 'crear' ? 'Agregar libro' : 'Editar libro' %> | <%= appNombre %></title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="wrap">
+    <%- include('../partials/cabecera', {
+          titulo: modo === 'crear' ? 'Agregar libro al catálogo' : 'Editar libro',
+          activo: 'libros' }) %>
+    <%- include('../partials/mensajes') %>
+
+    <% if (errores.length) { %>
+      <% errores.forEach(function (e) { %>
+        <div class="flash flash-error"><%= e %></div>
+      <% }) %>
+    <% } %>
+
+    <div class="card">
+      <form method="post"
+            action="<%= modo === 'crear' ? '/libros/nuevo' : '/libros/' + libro.id + '/editar' %>">
+        <div class="field">
+          <label class="required" for="titulo">Título</label>
+          <input type="text" id="titulo" name="titulo" value="<%= libro.titulo || '' %>" required>
+        </div>
+        <div class="field">
+          <label class="required" for="autor">Autor</label>
+          <input type="text" id="autor" name="autor" value="<%= libro.autor || '' %>" required>
+        </div>
+        <div class="field">
+          <label class="required" for="anio">Año de publicación</label>
+          <input type="number" id="anio" name="anio" min="1400" max="2100"
+                 value="<%= libro.anio || '' %>" required>
+        </div>
+
+        <% if (modo === 'crear') { %>
+          <div class="field">
+            <label class="required" for="ejemplares">Ejemplares</label>
+            <input type="number" id="ejemplares" name="ejemplares" min="1" max="50"
+                   value="<%= libro.ejemplares || 1 %>" required>
+            <p class="hint">Al crear el libro, todos los ejemplares quedan disponibles.</p>
+          </div>
+        <% } else { %>
+          <p class="hint">
+            Los ejemplares no se editan aquí: cambian solos al prestar y devolver.
+            Actualmente hay <strong><%= libro.disponibles %></strong> disponibles
+            de <strong><%= libro.ejemplares %></strong>.
+          </p>
+        <% } %>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Guardar</button>
+          <a class="btn btn-secondary" href="/libros">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
